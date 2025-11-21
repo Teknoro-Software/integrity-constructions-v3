@@ -1,10 +1,84 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 export default function Home() {
   const [dark, setDark] = useState(true);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div
+        className="fixed inset-0 flex flex-col items-center justify-center z-[9999]"
+        style={{
+          background: dark ? "#1a1a1a" : "#ffffff",
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="flex flex-col items-center"
+        >
+          <motion.img
+            src="/IC.png"
+            alt="Integrity Constructions Logo"
+            className="h-28 w-auto mb-10 drop-shadow-xl"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+          />
+
+          <div className="flex space-x-4 mt-2">
+            {["#b27b52", "#d9b18d", "#b27b52"].map((color, i) => (
+              <motion.div
+                key={i}
+                animate={{
+                  height: ["10px", "40px", "10px"],
+                }}
+                transition={{
+                  duration: 1,
+                  repeat: Infinity,
+                  repeatDelay: 0.3,
+                  ease: "easeInOut",
+                  delay: i * 0.2,
+                }}
+                style={{
+                  width: "10px",
+                  borderRadius: "4px",
+                  background: color,
+                }}
+              />
+            ))}
+          </div>
+
+          <motion.div
+            className="mt-10"
+            initial={{ width: 0 }}
+            animate={{ width: 140 }}
+            transition={{
+              duration: 1,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatType: "reverse",
+            }}
+            style={{
+              height: "3px",
+              background: dark ? "#d9b18d" : "#b27b52",
+              borderRadius: "4px",
+            }}
+          />
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <main
@@ -286,9 +360,9 @@ export default function Home() {
             className="text-xl leading-relaxed mb-8"
             style={{ color: dark ? "#f8f6f0" : "#4b4b4b" }}
           >
-            At <strong>Integrity Constructions</strong>, We specializes in modern architecture, premium construction,
-            residential & commercial builds, renovation, and project management.
-            Built with excellence.
+            At <strong>Integrity Constructions</strong>, We specializes in
+            modern architecture, premium construction, residential & commercial
+            builds, renovation, and project management. Built with excellence.
           </p>
 
           <p
@@ -347,7 +421,7 @@ export default function Home() {
             </p>
 
             <p className="text-lg">
-              We respond within <strong>24 hours</strong>. Let's build something
+              We respond within <strong>24 hours</strong>. Lets build something
               exceptional together.
             </p>
 
