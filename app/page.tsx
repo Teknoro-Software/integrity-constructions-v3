@@ -413,7 +413,7 @@ export default function Home() {
             </h4>
 
             <p className="text-lg mb-3">
-              <strong>Email:</strong> integrityconstructions4@gmail.com
+              <strong>Email:</strong> info@integrityconstructions.in
             </p>
 
             <p className="text-lg mb-3">
@@ -547,7 +547,7 @@ export default function Home() {
             </h4>
 
             <p className="text-sm opacity-90">
-              Email: integrityconstructions4@gmail.com
+              Email: info@integrityconstructions.in
             </p>
             <p className="text-sm opacity-90 mt-2">Phone: +91 8590981280</p>
 
