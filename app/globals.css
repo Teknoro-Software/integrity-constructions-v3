@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #d4af37;
+  --black: #0a0a0a;
+  --marble: #f2f2f2;
+  --concrete: #d0d0d0;
+}
+
+
+dark {
+  --gold: #ffd67b;
+  --black: #000;
+  --marble: #1a1a1a;
+  --concrete: #555;
+}
+
+
+body {
+  background: var(--marble);
+  color: var(--black);
+  font-family: "Inter", sans-serif;
+}
+
+
+.dark body {
+  background: var(--black);
+  color: white;
+}
+
+
+/* Luxury reusable classes */
+.gold-text {
+  color: var(--gold);
+}
+
+.gold-bg {
+  background: var(--gold);
+}
+
+
+/* Marble + Concrete textures */
+.bg-marble {
+  background-image: url('/marble-texture.jpg');
+  background-size: cover;
+}
+
+.bg-concrete {
+  background-image: url('/concrete-texture.jpg');
+  background-size: cover;
+}
+
+
+/* Luxury shadows */
+.shadow-luxury {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Mega Menu */
+.mega-menu {
+  background: var(--black);
+  color: white;
+  border-top: 2px solid var(--gold);
+}
