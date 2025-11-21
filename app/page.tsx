@@ -417,7 +417,7 @@ export default function Home() {
             </p>
 
             <p className="text-lg mb-3">
-              <strong>Phone:</strong> 8590981280
+              <strong>Phone:</strong> +91 8590981280
             </p>
 
             <p className="text-lg">
@@ -549,7 +549,7 @@ export default function Home() {
             <p className="text-sm opacity-90">
               Email: integrityconstructions4@gmail.com
             </p>
-            <p className="text-sm opacity-90 mt-2">Phone: 8590981280</p>
+            <p className="text-sm opacity-90 mt-2">Phone: +91 8590981280</p>
 
             <div className="mt-6">
               <h4
