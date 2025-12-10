@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,6 +8,38 @@ export default function Home() {
   const [dark, setDark] = useState(true);
 
   const [loading, setLoading] = useState(true);
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    mobile: "",
+    message: "",
+  });
+
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = async (e: any) => {
+    e.preventDefault();
+    setSending(true);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (res.ok) {
+        setSent(true);
+        setForm({ name: "", email: "", mobile: "", message: "" });
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setSending(false);
+    }
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 2000);
@@ -432,6 +465,7 @@ export default function Home() {
           </motion.div>
 
           <motion.form
+            onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             className={`p-12 rounded-3xl shadow-xl border ${
@@ -441,31 +475,52 @@ export default function Home() {
             }`}
           >
             <input
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
               className="p-4 border rounded-xl mb-6 w-full bg-transparent"
               placeholder="Name"
+              required
             />
 
             <input
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="p-4 border rounded-xl mb-6 w-full bg-transparent"
               placeholder="Email"
+              type="email"
+              required
             />
 
             <input
+              value={form.mobile}
+              onChange={(e) => setForm({ ...form, mobile: e.target.value })}
               className="p-4 border rounded-xl mb-6 w-full bg-transparent"
               placeholder="Phone Number"
+              required
             />
+
             <textarea
               rows={3}
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="p-4 border rounded-xl mb-6 w-full bg-transparent"
               placeholder="Message"
+              required
             />
 
             <button
-              className="py-4 rounded-xl text-xl font-semibold w-full transition shadow-md"
+              disabled={sending}
+              className="py-4 rounded-xl text-xl font-semibold w-full transition shadow-md disabled:opacity-50"
               style={{ background: "#b27b52", color: "white" }}
             >
-              Send Message
+              {sending ? "Sending..." : "Send Message"}
             </button>
+
+            {sent && (
+              <p className="text-green-400 text-center mt-4 text-lg">
+                ✔ Message sent successfully!
+              </p>
+            )}
           </motion.form>
         </div>
       </section>
